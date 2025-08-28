@@ -23,6 +23,9 @@ class HasilSurvei extends BaseController
         }
 
         $data['keyword'] = $keyword;
+        // Cek dan kirim flashdata ke view
+        $data['success_delete'] = session()->getFlashdata('success_delete');
+        $data['error'] = session()->getFlashdata('error');
 
         return view('admin/hasil', $data);
     }
@@ -51,10 +54,13 @@ class HasilSurvei extends BaseController
 
         if ($model->find($id)) {
             $model->delete($id);
-            return redirect()->to('/admin/survei')->with('success', 'Data survei berhasil dihapus.');
+                // Set flashdata dengan key yang sesuai dengan view
+                session()->setFlashdata('success_delete', 'Data survei berhasil dihapus.');
+                return redirect()->to('/admin/survei');
         }
 
-        return redirect()->to('/admin/survei')->with('error', 'Data survei tidak ditemukan.');
+            session()->setFlashdata('error', 'Data survei tidak ditemukan.');
+            return redirect()->to('/admin/survei');
     }
 
     /**
